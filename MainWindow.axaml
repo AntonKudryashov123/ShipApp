@@ -1,9 +1,38 @@
-<Window xmlns="https://github.com/avaloniaui"
+    <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ShipApp.MainWindow"
-        Title="ShipApp">
-    Welcome to Avalonia!
-</Window>
+        Title="ShipApp 7 Variant">
+
+		<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
+
+			<TextBlock Grid.Column="0" Grid.Row="2" 
+					   Text="Название судна"
+               VerticalAlignment="Center"/>
+			<TextBox Grid.Column="1" Grid.Row="2"
+             Watermark="Введите название" x:Name="ShipName" VerticalAlignment="Top"/>
+			
+			<TextBlock Grid.Column="0" Grid.Row="3" 
+					   Text="Тоннаж (Т)"
+               VerticalAlignment="Center"/>
+			<TextBox Grid.Column="1" Grid.Row="3"
+             Watermark="Введите тоннаж" x:Name="Tonnage" VerticalAlignment="Top"/>
+			
+			<TextBlock Grid.Column="0" Grid.Row="4" 
+					   Text="Численность экипажа"
+               VerticalAlignment="Center"/>
+			<TextBox Grid.Column="1" Grid.Row="4"
+             Watermark="Введите численность экипажа" x:Name="CrewCount" VerticalAlignment="Top"/>
+			
+			<Button Grid.Column="1" Grid.Row="5" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать"/>
+			
+			<TextBlock Grid.Column="0" Grid.Row="6" Text="Результат:" VerticalAlignment="Center"/>
+			
+			<TextBlock Grid.Column="1" Grid.Row="6" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+		
+		
+		</Grid>   
+	
+	</Window>
