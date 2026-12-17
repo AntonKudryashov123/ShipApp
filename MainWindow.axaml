@@ -6,7 +6,7 @@
         x:Class="ShipApp.MainWindow"
         Title="ShipApp 7 Variant">
 
-		<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
+		<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
 
 			<TextBlock Grid.Column="0" Grid.Row="2" 
 					   Text="Название судна"
@@ -26,13 +26,18 @@
 			<TextBox Grid.Column="1" Grid.Row="4"
              Watermark="Введите численность экипажа" x:Name="CrewCount" VerticalAlignment="Top"/>
 			
-			<Button Grid.Column="1" Grid.Row="5" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать"/>
+			<Button Grid.Column="1" Grid.Row="9" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать"/>
 			
-			<TextBlock Grid.Column="0" Grid.Row="6" Text="Результат:" VerticalAlignment="Center"/>
+			<TextBlock Grid.Column="0" Grid.Row="10" Text="Результат:" VerticalAlignment="Center"/>
 			
-			<TextBlock Grid.Column="1" Grid.Row="6" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+			<TextBlock Grid.Column="1" Grid.Row="10" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+			
 		
-		
+			<RadioButton Grid.Column="1" Grid.Row="5" IsChecked="True" Content="Рассчитать тоннаж на одного члена экипажа" x:Name="RbTonnagePerCrew"/>
+			<RadioButton Grid.Column="1" Grid.Row="6" Content="Определить класс судна по тоннажу" x:Name="RbShipClass"/>
+			<RadioButton Grid.Column="1" Grid.Row="7" Content="Оценить укомплектованность экипажа" x:Name="RbCrewComplement"/>
+			
+			<CheckBox Grid.Column="1" Grid.Row="8" Content="Показать норму экипажа для класса" x:Name="ShowNormCheckBox"/>
 		</Grid>   
 	
 	</Window>
