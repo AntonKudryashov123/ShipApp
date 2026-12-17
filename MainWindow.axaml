@@ -2,12 +2,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="810" d:DesignHeight="520" Width="810" Height="520"
         x:Class="ShipApp.MainWindow"
-        Title="ShipApp 7 Variant">
-
+        Title="Расчёт характеристик судна" Icon="/Assets/icons_ship.ico">
+		<Window.Styles>
+			<StyleInclude Source="/Styles/Styles2.axaml"/>
+		</Window.Styles>
+		
 		<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
 
+			<Menu Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+				
+					
+				
+				<MenuItem Header="Вид">
+					<MenuItem Header="Панель инструментов" ToggleType="CheckBox" IsChecked="True" x:Name="ShowToolBarMenuItem" Click="Toggle_ToolBar"/>
+				</MenuItem>
+
+
+				<MenuItem Header="Операции">
+					<MenuItem Header="Рассчитать" Classes="Primary">
+
+						<MenuItem Header="Тоннаж на одного члена экипажа" Click="Calculate_1"/>
+						<MenuItem Header="Класс судна по тоннажу" Click="Calculate_2"/>
+						<MenuItem Header="Укомплектованность экипажа" Click="Calculate_3"/>
+
+					</MenuItem>
+
+					<MenuItem Header="Очистить поля" Click="Clear_Fields"/>
+				</MenuItem>
+				<MenuItem Header="Настройки"/>
+
+			</Menu>
+			<StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" x:Name="ToolBarPanel" Margin="0,0,0,15">
+	
+					<Button Content="Тоннаж на члена экипажа" Click="Calculate_1" Classes="Primary"/>
+					<Button Content="Класс судна" Click="Calculate_2" Classes="Primary"/>
+					<Button Content="Укомплектованность экипажа" Click="Calculate_3" Classes="Primary"/>
+				</StackPanel>
+
+				
 			<TextBlock Grid.Column="0" Grid.Row="2" 
 					   Text="Название судна"
                VerticalAlignment="Center"/>
@@ -26,18 +60,22 @@
 			<TextBox Grid.Column="1" Grid.Row="4"
              Watermark="Введите численность экипажа" x:Name="CrewCount" VerticalAlignment="Top"/>
 			
-			<Button Grid.Column="1" Grid.Row="9" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать" Click="Button_Click"/>
+			<Button Grid.Column="1" Grid.Row="6" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать" Classes="Primary">
+				<Button.Flyout>
+					<MenuFlyout>
+				<MenuItem Header="Тоннаж на одного члена экипажа" Click="Calculate_1"/>
+				<MenuItem Header="Класс судна по тоннажу" Click="Calculate_2"/>
+				<MenuItem Header="Укомплектованность экипажа" Click="Calculate_3"/>
+						</MenuFlyout>
+					</Button.Flyout>
+			</Button>
 			
-			<TextBlock Grid.Column="0" Grid.Row="10" Text="Результат:" VerticalAlignment="Center"/>
+			<TextBlock Grid.Column="0" Grid.Row="9" Text="Результат:" VerticalAlignment="Center"/>
 			
-			<TextBlock Grid.Column="1" Grid.Row="10" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+			<TextBlock Grid.Column="1" Grid.Row="9" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+
 			
-		
-			<RadioButton Grid.Column="1" Grid.Row="5" IsChecked="True" Content="Рассчитать тоннаж на одного члена экипажа" x:Name="RbTonnagePerCrew"/>
-			<RadioButton Grid.Column="1" Grid.Row="6" Content="Определить класс судна по тоннажу" x:Name="RbShipClass"/>
-			<RadioButton Grid.Column="1" Grid.Row="7" Content="Оценить укомплектованность экипажа" x:Name="RbCrewComplement"/>
-			
-			<CheckBox Grid.Column="1" Grid.Row="8" Content="Показать норму экипажа для класса" x:Name="ShowNormCheckBox"/>
+			<CheckBox Grid.Column="1" Grid.Row="5" Content="Показать норму экипажа для класса" x:Name="ShowNormCheckBox"/>
 		</Grid>   
 	
 	</Window>

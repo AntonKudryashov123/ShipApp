@@ -11,9 +11,9 @@ namespace ShipApp
             InitializeComponent();
         }
 
-        private void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        private void Calculate(int operation)
         {
-            if (string.IsNullOrWhiteSpace(ShipName.Text))
+                if (string.IsNullOrWhiteSpace(ShipName.Text))
             {
                 ResultText.Text = "Ошибка: введите название судна";
                 return;
@@ -23,8 +23,8 @@ namespace ShipApp
                 ResultText.Text = "Ошибка: тоннаж должен быть числом";
                 return;
             }
-            
-            if (Tonnage_value <= 0) 
+
+            if (Tonnage_value <= 0)
             {
                 ResultText.Text = "Ошибка: введите корректный тоннаж";
                 return;
@@ -41,20 +41,19 @@ namespace ShipApp
                 return;
             }
 
-
             string shipClass = "";
             int normCrew = 0;
-
+            
             if (Tonnage_value < 1000)
             {
                 shipClass = "Малое судно";
                 normCrew = 5;
             }
-            else if (Tonnage_value < 10000) 
-            { 
-                shipClass = "Среднее судно"; 
+            else if (Tonnage_value < 10000)
+            {
+                shipClass = "Среднее судно";
                 normCrew = 20; }
-            
+
             else if (Tonnage_value < 50000)
             {
                 shipClass = "Крупное судно";
@@ -65,34 +64,72 @@ namespace ShipApp
                 shipClass = "Океанское судно";
                 normCrew = 60;
             }
-
             string result = "";
-            if (RbTonnagePerCrew.IsChecked == true)
-            {
-                var expectation = Math.Round(Tonnage_value / Crew_value,2);
-                result = $"Судно \"{ShipName.Text}\": тоннаж на 1 члена экипажа = {expectation} т/чел.";
 
-            }
-
-            if (RbCrewComplement.IsChecked == true)
+            switch (operation)
             {
-                if (Crew_value == normCrew) result = " Укомплектовано строго по норме";
-                
-                if (Crew_value > normCrew) result = "Переукомплектовано";
-                
-                if (Crew_value < normCrew) result = "Недоукомплектовано";
-            }
+                case 1:
 
-            if (RbShipClass.IsChecked == true)
-            {
-                result = $"Судно \"{ShipName.Text}\": класс — {shipClass}.";
+                    var expectation = Math.Round(Tonnage_value / Crew_value, 2);
+                    result = $"Судно \"{ShipName.Text}\": тоннаж на 1 члена экипажа = {expectation} т/чел.";
+
+                    break;
+
+                case 2:
+
+                    result = $"Судно \"{ShipName.Text}\": класс — {shipClass}.";
+                    break;
+
+                case 3:
+                        if (Crew_value == normCrew) result = "Укомплектовано строго по норме";
+
+                        if (Crew_value > normCrew) result = "Переукомплектовано";
+
+                        if (Crew_value < normCrew) result = "Недоукомплектовано";
+                    
+                    break;
+                   
+
             }
             if (ShowNormCheckBox.IsChecked == true)
             {
                 result += $"\nНорма экипажа для класса {shipClass}: {normCrew} чел.";
             }
-
             ResultText.Text = result;
         }
+
+        private void Calculate_1(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            Calculate(1);
+        }
+
+        private void Calculate_2(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            Calculate(2);
+        }
+
+        private void Calculate_3(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            Calculate(3);
+        }
+        private void Clear_Fields(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            ShipName.Text = "";
+            Tonnage.Text = "";
+            CrewCount.Text = "";
+            ResultText.Text = "-";
+        }
+
+        private void Exit_App(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void Toggle_ToolBar(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            ToolBarPanel.IsVisible = ShowToolBarMenuItem.IsChecked;
+        }
+
+        
     }
 }
