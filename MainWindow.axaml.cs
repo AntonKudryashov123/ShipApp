@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
-
+using Avalonia.Media;
 namespace ShipApp
 {
     public partial class MainWindow : Window
@@ -130,6 +130,15 @@ namespace ShipApp
             ToolBarPanel.IsVisible = ShowToolBarMenuItem.IsChecked;
         }
 
-        
+        private async void Settings_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+        {
+            var settings = new Settings_Window(this.Width, this.Background.ToString());
+            await settings.ShowDialog(this);
+            if (settings.IsApplied == true)
+            {
+                this.Width = settings.SelectedWidth;
+                this.Background = Brush.Parse(settings.SelectedColor);
+            }
+        }
     }
 }

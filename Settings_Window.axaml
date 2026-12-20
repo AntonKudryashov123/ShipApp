@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="510" d:DesignHeight="450" Width="510" Height="450"
+        x:Class="ShipApp.Settings_Window"
+        Title="Настройки">
+	<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,*,Auto" Margin="20" ColumnSpacing="35" RowSpacing="35">
+		
+	<TextBlock Grid.Row="0" Grid.Column="0" Text="Цвет фона" VerticalAlignment="Top"/>
+		<StackPanel Grid.Row="0" Grid.Column="1">
+			<RadioButton GroupName="BgColorGroup" Content="Светло-голубой" IsChecked="True" x:Name="rbLightBlue"/>
+			<RadioButton GroupName="BgColorGroup" Content="Мятно-бирюзовый" x:Name="rbMintBlue"/>
+			<RadioButton GroupName="BgColorGroup" Content="Туманный" x:Name="rbFog"/>
+				
+		</StackPanel>
+
+			<TextBlock Text="Ширина окна" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0"/>
+		
+		<StackPanel Grid.Row="1" Grid.Column="1">
+			<TextBox x:Name="width_window"/>
+			
+		</StackPanel>
+
+		<StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+
+			<Button Content="Отмена" Click="Cancel_Button">
+
+			</Button>
+		</StackPanel>
+		<StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+			
+		<Button Content="Сохранить" Click="Save_Button">
+
+			</Button>
+		</StackPanel>
+		<TextBlock x:Name="ErrorText" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Foreground="Red" VerticalAlignment="Center"/>
+	</Grid>
+</Window>
