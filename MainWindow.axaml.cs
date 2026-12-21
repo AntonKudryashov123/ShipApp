@@ -96,7 +96,7 @@ namespace ShipApp
             }
             if (ShowNormCheckBox.IsChecked == true)
             {
-                result += $"\nНорма экипажа для класса {shipClass}: {normCrew} чел.";
+                result += $"\n\nНорма экипажа для класса {shipClass}: {normCrew} чел.";
             }
             ResultText.Text = result;
         }
