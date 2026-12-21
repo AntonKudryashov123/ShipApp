@@ -1,11 +1,13 @@
 using Avalonia.Controls;
-using Avalonia.Interactivity;
-using System;
 using Avalonia.Media;
+using System;
 namespace ShipApp
 {
     public partial class MainWindow : Window
     {
+        public bool IsTonnageSelected { get; set; } = true;
+        public bool IsClassSelected { get; set; }
+        public bool IsCrewSelected { get; set; }
         public MainWindow()
         {
             InitializeComponent();
@@ -13,7 +15,7 @@ namespace ShipApp
 
         private void Calculate(int operation)
         {
-                if (string.IsNullOrWhiteSpace(ShipName.Text))
+            if (string.IsNullOrWhiteSpace(ShipName.Text))
             {
                 ResultText.Text = "Ошибка: введите название судна";
                 return;
@@ -43,7 +45,7 @@ namespace ShipApp
 
             string shipClass = "";
             int normCrew = 0;
-            
+
             if (Tonnage_value < 1000)
             {
                 shipClass = "Малое судно";
@@ -52,7 +54,8 @@ namespace ShipApp
             else if (Tonnage_value < 10000)
             {
                 shipClass = "Среднее судно";
-                normCrew = 20; }
+                normCrew = 20;
+            }
 
             else if (Tonnage_value < 50000)
             {
@@ -81,14 +84,14 @@ namespace ShipApp
                     break;
 
                 case 3:
-                        if (Crew_value == normCrew) result = "Укомплектовано строго по норме";
+                    if (Crew_value == normCrew) result = "Укомплектовано строго по норме";
 
-                        if (Crew_value > normCrew) result = "Переукомплектовано";
+                    if (Crew_value > normCrew) result = "Переукомплектовано";
 
-                        if (Crew_value < normCrew) result = "Недоукомплектовано";
-                    
+                    if (Crew_value < normCrew) result = "Недоукомплектовано";
+
                     break;
-                   
+
 
             }
             if (ShowNormCheckBox.IsChecked == true)

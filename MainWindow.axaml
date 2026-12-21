@@ -1,80 +1,73 @@
-    <Window xmlns="https://github.com/avaloniaui"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="810" d:DesignHeight="520" Width="810" Height="520"
         x:Class="ShipApp.MainWindow"
-        Title="Расчёт характеристик судна" Icon="/Assets/icons_ship.ico">
-		<Window.Styles>
-			<StyleInclude Source="/Styles/Styles2.axaml"/>
-		</Window.Styles>
-		
-		<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
+        Title="Расчёт характеристик судна" Icon="/Assets/icons_ship.ico" x:Name="Operation_Check"
+        x:DataType="local:MainWindow" xmlns:local="clr-namespace:ShipApp">
+    <Window.Styles>
+        <StyleInclude Source="/Styles/Styles2.axaml"/>
+    </Window.Styles>
 
-			<Menu Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="*,*" Margin="15" RowSpacing="10">
 
-					
-				<MenuItem Header="Вид">
-					<MenuItem Header="Панель инструментов" ToggleType="CheckBox" IsChecked="True" x:Name="ShowToolBarMenuItem" Click="Toggle_ToolBar"/>
-				</MenuItem>
+       <Menu Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+
+            <MenuItem Header="Вид">
+                <MenuItem Header="Панель инструментов" ToggleType="CheckBox" IsChecked="True" x:Name="ShowToolBarMenuItem" Click="Toggle_ToolBar"/>
+            </MenuItem>
 
 
-				<MenuItem Header="Операции">
-					<MenuItem Header="Рассчитать" Classes="Primary">
+            <MenuItem Header="Операции">
 
-						<MenuItem Header="Тоннаж на одного члена экипажа" Click="Calculate_1"/>
-						<MenuItem Header="Класс судна по тоннажу" Click="Calculate_2"/>
-						<MenuItem Header="Укомплектованность экипажа" Click="Calculate_3"/>
+                <MenuItem Header="Тоннаж на одного члена экипажа" Click="Calculate_1" IsChecked="{Binding #Operation_Check.IsTonnageSelected, Mode=TwoWay}" GroupName="OperationsGroup" ToggleType="Radio"/>
 
-					</MenuItem>
+                <MenuItem Header="Класс судна по тоннажу" Click="Calculate_2" IsChecked="{Binding #Operation_Check.IsClassSelected, Mode=TwoWay}" GroupName="OperationsGroup" ToggleType="Radio"/>
 
-					<MenuItem Header="Очистить поля" Click="Clear_Fields"/>
-				</MenuItem>
-				<MenuItem Header="Настройки" Click="Settings_Click"/>
+                <MenuItem Header="Укомплектованность экипажа" Click="Calculate_3" IsChecked="{Binding #Operation_Check.IsCrewSelected, Mode=TwoWay}" GroupName="OperationsGroup" ToggleType="Radio"/>
+                <Separator/>
 
-			</Menu>
-			<StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" x:Name="ToolBarPanel" Margin="0,0,0,15">
-	
-					<Button Content="Тоннаж на члена экипажа" Click="Calculate_1" Classes="Primary"/>
-					<Button Content="Класс судна" Click="Calculate_2" Classes="Primary"/>
-					<Button Content="Укомплектованность экипажа" Click="Calculate_3" Classes="Primary"/>
-				</StackPanel>
 
-				
-			<TextBlock Grid.Column="0" Grid.Row="2" 
-					   Text="Название судна"
-               VerticalAlignment="Center"/>
-			<TextBox Grid.Column="1" Grid.Row="2"
-             Watermark="Введите название" x:Name="ShipName" VerticalAlignment="Top"/>
-			
-			<TextBlock Grid.Column="0" Grid.Row="3" 
-					   Text="Тоннаж (Т)"
-               VerticalAlignment="Center"/>
-			<TextBox Grid.Column="1" Grid.Row="3"
-             Watermark="Введите тоннаж" x:Name="Tonnage" VerticalAlignment="Top"/>
-			
-			<TextBlock Grid.Column="0" Grid.Row="4" 
-					   Text="Численность экипажа"
-               VerticalAlignment="Center"/>
-			<TextBox Grid.Column="1" Grid.Row="4"
-             Watermark="Введите численность экипажа" x:Name="CrewCount" VerticalAlignment="Top"/>
-			
-			<Button Grid.Column="1" Grid.Row="6" Margin="0,10,0,0" x:Name="CalculateButton" Content="Рассчитать" Classes="Primary">
-				<Button.Flyout>
-					<MenuFlyout>
-				<MenuItem Header="Тоннаж на одного члена экипажа" Click="Calculate_1"/>
-				<MenuItem Header="Класс судна по тоннажу" Click="Calculate_2"/>
-				<MenuItem Header="Укомплектованность экипажа" Click="Calculate_3"/>
-						</MenuFlyout>
-					</Button.Flyout>
-			</Button>
-			
-			<TextBlock Grid.Column="0" Grid.Row="9" Text="Результат:" VerticalAlignment="Center"/>
-			
-			<TextBlock Grid.Column="1" Grid.Row="9" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                <MenuItem Header="Очистить поля" Click="Clear_Fields"/>
+            </MenuItem>
 
-			
-			<CheckBox Grid.Column="1" Grid.Row="5" Content="Показать норму экипажа для класса" x:Name="ShowNormCheckBox"/>
-		</Grid>   
-	
-	</Window>
+            <MenuItem Header="Настройки" Click="Settings_Click">
+            </MenuItem>
+
+        </Menu>
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" x:Name="ToolBarPanel" Margin="0,0,0,15">
+
+            <Button Content="Очистить" Click="Clear_Fields" Classes ="Clear"/>
+
+
+        </StackPanel>
+
+        <TextBlock Grid.Column="0" Grid.Row="2"
+                   Text="Название судна"
+                   VerticalAlignment="Center"/>
+        <TextBox Grid.Column="1" Grid.Row="2"
+                 Watermark="Введите название" x:Name="ShipName" VerticalAlignment="Top"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="3"
+                   Text="Тоннаж (Т)"
+                   VerticalAlignment="Center"/>
+        <TextBox Grid.Column="1" Grid.Row="3"
+                 Watermark="Введите тоннаж" x:Name="Tonnage" VerticalAlignment="Top"/>
+
+        <TextBlock Grid.Column="0" Grid.Row="4"
+                   Text="Численность экипажа"
+                   VerticalAlignment="Center"/>
+        <TextBox Grid.Column="1" Grid.Row="4"
+                 Watermark="Введите численность экипажа" x:Name="CrewCount" VerticalAlignment="Top"/>
+
+
+        <TextBlock Grid.Column="0" Grid.Row="9" Text="Результат:" VerticalAlignment="Center"/>
+
+        <TextBlock Grid.Column="1" Grid.Row="9" x:Name="ResultText" Text="-" VerticalAlignment="Center" TextWrapping="Wrap"/>
+
+
+        <CheckBox Grid.Column="1" Grid.Row="5" Content="Показать норму экипажа для класса" x:Name="ShowNormCheckBox"/>
+    </Grid>
+
+</Window>
