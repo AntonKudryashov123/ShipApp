@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="510" d:DesignHeight="450" Width="510" Height="450"
         x:Class="ShipApp.Settings_Window"
-        Title="Настройки">
+        Title="Настройки" Icon="/Assets/icons_ship.ico">
     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,*,Auto" Margin="20" ColumnSpacing="35" RowSpacing="35">
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Цвет фона" VerticalAlignment="Top"/>
