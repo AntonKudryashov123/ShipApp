@@ -130,7 +130,7 @@ namespace ShipApp
 
         private void Toggle_ToolBar(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            ToolBarPanel.IsVisible = ShowToolBarMenuItem.IsChecked;
+            //ToolBarPanel.IsVisible = ShowToolBarMenuItem.IsChecked;
         }
 
         private async void Settings_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
